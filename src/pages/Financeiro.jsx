@@ -99,7 +99,7 @@ export default function Financeiro() {
               <tr key={l.id} style={{ borderBottom: '1px solid #0d0d16' }}
                 onMouseEnter={e => e.currentTarget.style.background = '#0d0d16'}
                 onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
-                <td style={{ padding: '0.875rem 1.25rem' }}>
+                <td data-label="Tipo" style={{ padding: '0.875rem 1.25rem' }}>
                   <span className={`badge ${l.tipo === 'receita' ? 'badge-green' : 'badge-red'}`}>{l.tipo === 'receita' ? '↑ Receita' : '↓ Despesa'}</span>
                 </td>
                 <td style={{ padding: '0.875rem 1.25rem', fontWeight: 600, color: '#e8e8f0', fontSize: '0.85rem' }}>{l.descricao}</td>
@@ -129,8 +129,8 @@ export default function Financeiro() {
 
       {/* Modal */}
       {modal && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100 }}>
-          <div style={{ background: '#111118', border: '1px solid #22223a', borderRadius: 18, padding: '2rem', width: 440 }}>
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', display: "flex", alignItems: "flex-end", justifyContent: "center", zIndex: 100 }}>
+          <div style={{ background: '#111118', border: '1px solid #22223a', borderRadius: "18px 18px 0 0", padding: '2rem', width: "100%", maxWidth: 440 }}>
             <h2 style={{ fontWeight: 800, color: '#e8e8f0', marginBottom: '1.5rem', fontSize: '1.1rem' }}>Novo Lançamento</h2>
             <div style={{ display: 'flex', gap: 8, marginBottom: '1rem' }}>
               {['receita', 'despesa'].map(t => (
